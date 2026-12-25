@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="p2p_media" path="p2p_media/" />
+    <files-path name="wallpapers" path="wallpapers/" />
+    <files-path name="stickers" path="stickers/" />
+    <cache-path name="cache" path="." />
+</paths>

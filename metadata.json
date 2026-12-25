@@ -1,0 +1,6 @@
+{
+  "name": "Callify",
+  "description": "Chat • Voice • Video • Connect — modern messaging, status, communities, calls, and protected Super Admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

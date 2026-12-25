@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.callify.vkmxra",
+      "sha256_cert_fingerprints": [
+        "8B:31:E5:DB:74:B6:84:CB:97:F9:D2:C6:FB:1C:0E:C6:F4:47:75:3C:D3:A0:AA:75:85:2E:7F:38:00:7A:E9:DA"
+      ]
+    }
+  }
+]

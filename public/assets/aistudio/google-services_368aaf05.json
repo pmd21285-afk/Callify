@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "912760689869",
+    "firebase_url": "https://next-6ffe8-default-rtdb.firebaseio.com",
+    "project_id": "next-6ffe8",
+    "storage_bucket": "next-6ffe8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:912760689869:android:4505e2f7961ea4d9998584",
+        "android_client_info": {
+          "package_name": "Com.nextgoal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "912760689869-vjb8k9jkoq74d8f842876rtpqqncs89s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJncg9MhuwP0yNQEs8xFxkq34H_NkmPLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "912760689869-vjb8k9jkoq74d8f842876rtpqqncs89s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

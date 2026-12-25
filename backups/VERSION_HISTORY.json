@@ -1,0 +1,61 @@
+{
+  "project": "Callify",
+  "applicationId": "com.aistudio.callify.vkmxra",
+  "namespace": "com.example",
+  "policy": {
+    "budget": "zero_budget",
+    "overwriteExistingBackups": false,
+    "namingConvention": {
+      "original": "Callify_Original_Source_2026-12-24.zip",
+      "versions": "Callify_V<MAJOR>.<MINOR>_<Original|Update>.zip"
+    },
+    "excludedSecretsAndCaches": [
+      ".env",
+      "local.properties",
+      "debug.keystore",
+      "debug.keystore.base64",
+      "my-upload-key.jks",
+      "*.jks",
+      "*.keystore",
+      ".gradle/",
+      "build/",
+      "app/build/",
+      "node_modules/",
+      "functions/node_modules/"
+    ]
+  },
+  "versions": [
+    {
+      "versionTag": "V1.0",
+      "versionName": "1.0",
+      "versionCode": 1,
+      "date": "2026-12-24",
+      "immutable": true,
+      "sourceOriginalZip": {
+        "path": "backups/source/Callify_Original_Source_2026-12-24.zip",
+        "entries": 178,
+        "files": 136,
+        "sizeBytes": 2631775,
+        "sha256": "08a54a059ded21d87171c1cc0d793050093e016e8e92f68fdf86180169d390bb"
+      },
+      "sourceVersionedZip": {
+        "path": "backups/source/versions/Callify_V1.0_Original.zip",
+        "entries": 178,
+        "files": 136,
+        "sizeBytes": 2631775,
+        "sha256": "08a54a059ded21d87171c1cc0d793050093e016e8e92f68fdf86180169d390bb"
+      },
+      "apkBackup": {
+        "path": "backups/apk/Callify_V1.0_Original_debug_2026-12-24.apk",
+        "buildType": "debug",
+        "sizeBytes": 79409854,
+        "sha256": "706724a2dfa6e43bdb000476144ed9c8e8ae0c842ca5716ecfdd700ba6949b6c"
+      },
+      "verification": {
+        "isolatedExtractBuild": "PASS",
+        "unitAndRobolectricTests": "38/38 PASS",
+        "secretLeakCheck": "PASS (0 secrets or keystores inside ZIP)"
+      }
+    }
+  ]
+}

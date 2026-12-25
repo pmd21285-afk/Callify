@@ -1,0 +1,98 @@
+rules_version = '2';
+
+// CALLIFY — Zero-Trust Firebase Storage Security Rules
+//
+// Why this architecture is secure even when Storage Rules cannot directly query
+// Realtime Database (or a named Firestore database):
+//   1. Default-deny safety net: nobody can read, list, or write anywhere by default.
+//   2. Uploads are strictly scoped to /chats/{chatId}/{senderUid}/{fileName} where
+//      request.auth.uid == senderUid.
+//   3. Listing bucket contents (allow list) is always forbidden so files cannot be scraped.
+//   4. Every uploaded file stores custom metadata:
+//        - senderUid: authenticated uploader UID
+//        - chatId: target chat room ID
+//        - allowedUids: comma-separated participant UIDs authorized to view/download the file
+//      Read access checks request.auth.uid against senderUid or allowedUids.
+//   5. File size and MIME type allowlists prevent abusive uploads.
+//
+// Deploy once Firebase Storage bucket is activated in Firebase Console (next-6ffe8):
+//   firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Default deny across the entire bucket
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAllowedMime() {
+      return request.resource.contentType.matches('image/.*') ||
+             request.resource.contentType.matches('video/.*') ||
+             request.resource.contentType.matches('audio/.*') ||
+             request.resource.contentType == 'application/pdf' ||
+             request.resource.contentType.matches('application/vnd\\..*') ||
+             request.resource.contentType == 'text/plain' ||
+             request.resource.contentType == 'application/octet-stream';
+    }
+
+    function isValidSizeForMime() {
+      return (request.resource.contentType.matches('image/.*') && request.resource.size <= 15 * 1024 * 1024) ||
+             (request.resource.contentType.matches('video/.*') && request.resource.size <= 50 * 1024 * 1024) ||
+             (!request.resource.contentType.matches('image/.*') &&
+              !request.resource.contentType.matches('video/.*') &&
+              request.resource.size <= 25 * 1024 * 1024);
+    }
+
+    function hasValidChatMetadata(chatId, senderUid) {
+      return request.resource.metadata != null &&
+             request.resource.metadata.senderUid == senderUid &&
+             request.resource.metadata.chatId == chatId &&
+             request.resource.metadata.allowedUids is string &&
+             request.resource.metadata.allowedUids.size() >= senderUid.size() &&
+             request.resource.metadata.allowedUids.size() <= 1600 &&
+             request.resource.metadata.allowedUids.matches('(^|.*,)' + senderUid + '(,.*|$)');
+    }
+
+    // Chat shared media: images, videos, voice notes, documents
+    match /chats/{chatId}/{senderUid}/{fileName} {
+      // Never allow listing/enumerating files
+      allow list: if false;
+
+      // Only signed-in sender or explicitly authorized chat participant can read/download
+      allow get: if isSignedIn() && (
+        request.auth.uid == senderUid ||
+        (resource.metadata != null &&
+         resource.metadata.allowedUids is string &&
+         resource.metadata.allowedUids.matches('(^|.*,)' + request.auth.uid + '(,.*|$)'))
+      );
+
+      // Only the authenticated sender may upload into their own senderUid path
+      allow create: if isSignedIn() &&
+        request.auth.uid == senderUid &&
+        chatId.size() >= 1 && chatId.size() <= 128 &&
+        fileName.size() >= 1 && fileName.size() <= 180 &&
+        isAllowedMime() &&
+        isValidSizeForMime() &&
+        hasValidChatMetadata(chatId, senderUid);
+
+      // Immutable media objects (no overwrite after upload); sender may delete own upload
+      allow update: if false;
+      allow delete: if isSignedIn() && request.auth.uid == senderUid;
+    }
+
+    // User profile avatars
+    match /avatars/{userId}/{fileName} {
+      allow list: if false;
+      allow get: if isSignedIn();
+      allow create, update: if isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.contentType.matches('image/.*') &&
+        request.resource.size <= 5 * 1024 * 1024;
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}
